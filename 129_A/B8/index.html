@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B8</title>
+    <style>
+        body {display: flex;justify-content: center;align-items: center;flex-direction: column;gap: 30px;padding-top: 300px;}
+        #logs {display: flex;flex-direction: column;gap: 10px;}
+        #logs div {padding: 10px;}
+        .green {background-color: green;}        
+        .pink {background-color: pink;}        
+        .btns {display: flex;gap: 10px;}
+    </style>
+</head>
+<body>
+    <div class="btns">
+        <button onclick="createNotice('green')">성공</button>
+        <button onclick="createNotice('pink')">실패</button>
+    </div>
+    <div id="logs"></div>
+</body>
+<script>
+    const newEl = (e,t) => Object.assign(document.createElement(e),t )
+    function createNotice(value) {
+        const div = newEl("div", {
+            textContent: value === "green" ? "성공하였습니다" : "실패하였습니다",
+            className: value
+        })
+        div.onclick = () => div.remove()
+        setTimeout(() => div.remove(), 5000)
+        logs.append(div)
+    }
+</script>
+</html>

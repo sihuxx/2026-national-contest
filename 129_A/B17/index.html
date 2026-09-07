@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B17</title>
+    <style>
+        * {margin: 0;padding: 0;}
+        .container {display: flex;flex-direction: column;gap: 20px;align-items: center;justify-content: center;}
+        body {display: flex;justify-content: center;align-items: center;padding-top: 200px;}
+        #zone {display: flex;justify-content: center;align-items: center; width: 800px;height: 300px;border-radius: 10px;border: 2px dashed #333;}
+        #list {display: flex;flex-direction: column;gap: 20px;width: 800px;}
+        #list li {display: flex;padding: 20px;align-items: center;box-shadow:  0 0 4px #ccc;border-radius: 5px;}
+        .drag-over {border: 2px dashed skyblue !important;}
+        .dragging {opacity: 0.5;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📁 멀티 파일 업로드</h1>
+        <input type="file" name="" id="input" multiple>
+        <div id="zone"><p>여기로 파일을 드래그하거나 클릭하여 선택하세요</p></div>
+        <div id="list"></div>
+    </div>
+</body>
+<script>
+    const $ = e => document.querySelector(e)
+const $$ = e => [...document.querySelectorAll(e)]
+const newEl = (e,t) => Object.assign(document.createElement(e), t)
+let state = { draggedIndex: null, files:[] }
+const addFiles = file => { state.files.push(...file); render() }
+input.onchange = e => {addFiles(e.target.files); input.value = ""}
+zone.onclick = () => input.click()
+zone.ondragover =e => {e.preventDefault(); zone.classList.add("drag-over")}
+zone.ondragleave = e=> zone.classList.remove('drag-over')
+zone.ondrop = e => {e.preventDefault();zone.classList.remove('drag-over');addFiles(e.dataTransfer.files)}
+
+function render() {
+    list.innerHTML = ""
+    list.append(...state.files.map((file, i) => {
+        const li = newEl("li", {
+            innerHTML: `${file.name} (${(file.size / 1024).toFixed(1)} KB)`,
+            draggable: true
+        })
+        li.ondragstart = e => {state.draggedIndex = i; li.classList.add("dragging")};
+        li.ondragend = e => {state.draggedIndex = null; li.classList.remove("dragging")};
+        li.ondragover =e => {e.preventDefault(); state.draggedIndex !== i && li.classList.add("drag-over")}
+        li.ondragleave = e => li.classList.remove('drag-over')
+        li.ondrop =e => {
+            e.preventDefault()
+            if(state.draggedIndex === i) return
+            [state.files[state.draggedIndex], state.files[i]] = [state.files[i], state.files[state.draggedIndex]]
+            render()
+        }
+        return li
+    }))
+}
+</script>
+</html>

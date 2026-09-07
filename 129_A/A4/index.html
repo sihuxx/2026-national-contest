@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A4</title>
+    <style>
+        body {display: flex;justify-content: center;align-items: center;height: 100vh;}
+        form {display: flex;flex-direction: column;gap: 20px;width: 800px;}
+        label {display: flex;width: 100%;gap: 20px;font-weight: 500;white-space: nowrap;align-items: center;}
+        input,button {padding: 10px;transition: .3s;}
+        input {width: 100%;}
+        button {background-color: white;border: 1px solid black;outline: none;}
+        button:hover {background-color: black;color: white;}
+        span {font-size: 25px;color: red;}
+    </style>
+</head>
+<body>
+    <form action="">
+        <label>이름 <input type="text" required placeholder="이름을 입력해주세요."><span>*</span></label>
+        <label>이메일 <input type="email" required placeholder="이메일을 입력해주세요."><span>*</span></label>
+        <label>비밀번호 <input type="password" required placeholder="비밀번호을 입력해주세요."><span>*</span></label>
+        <label>비밀번호 확인 <input type="password" required placeholder="비밀번호을 입력해주세요."><span>*</span></label>
+        <button>회원가입</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {display: flex;justify-content: center;align-items: center;height: 100vh;}
+        input {border: 2px solid black;outline: none;}
+        label {display: flex;gap: 10px;}
+    </style>
+</head>
+<body>
+    <label>비밀번호 <input type="text" id="input"><span id="span"></span></label>
+</body>
+<script>
+    const getPsw = pw => {
+        const l = pw.length
+        const a = /[A-Z]/.test(pw)
+        const n = /[0-9]/.test(pw)
+        const t = /[!@#$%^&*()]/.test(pw)
+        const inputStyle = !l ? { c:'red', t:"약함" } : (l >=8 && a && n && t) ? { c:"green",t :'강함' } :
+        (l >=6 && (a || n)) ? { c:"orange",t:'보통' } : { c:'red', t:"약함" }
+         input.style.borderColor = inputStyle.c
+         span.style.color = inputStyle.c
+         span.textContent = inputStyle.t
+    }
+    input.oninput =e => {
+        getPsw(input.value)
+    }
+    getPsw(input.value)
+</script>
+</html>

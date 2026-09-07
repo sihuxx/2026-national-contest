@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A9</title>
+    <style>
+        * {margin: 0;padding: 0;}
+        body {display: flex;justify-content: center;align-items: center;height: 100vh;background-image: url(./images/background.png);background-repeat: no-repeat;background-size: cover;}
+        .slide{width: 100%;height: 100%;overflow: hidden;}
+        .track {width: 300%;height: 100%;display: flex;transition: .5s;}
+        li {display: flex;justify-content: center;align-items: center;gap: 30px;height: 100%;width: 100%;}
+        .item {display: flex;flex-direction: column;gap: 5px;color: white;}
+        img {width: 300px;}
+        .nav {cursor: pointer;display: none;padding: 5px 10px;background-color: #333;color: white;border: 1px solid white;position: absolute;bottom: 100px;}
+        .left {left: calc(50% - 100px);}
+        .right {right: calc(50% - 100px);}
+        #s1:checked ~ .slide .track {transform: translateX(0);}
+        #s2:checked ~ .slide .track {transform: translateX(-100vw);}
+        #s3:checked ~ .slide .track {transform: translateX(-200vw);}
+        #s1:checked ~ .g1 {display: flex;}
+        #s2:checked ~ .g2 {display: flex;}
+        #s3:checked ~ .g3 {display: flex;}
+    </style>
+</head>
+<body>
+    <input type="radio" name="slide" id="s1" hidden checked>
+    <input type="radio" name="slide" id="s2" hidden>
+    <input type="radio" name="slide" id="s3" hidden>
+    <div class="slide">
+        <div class="track">
+            <li>
+                <div class="item"><img src="./images/1.jpg"><p>삼나무와 초록 밀밭</p><p>Cypresses and Green Wheat Field</p><p>Vincent van Gogh</p><p>1889</p></div>
+            <div class="item"><img src="./images/2.jpg"><p>모델과 화가</p><p>The Painter and His Model</p><p>Pablo Picasso</p><p>1928</p></div>
+            <div class="item"><img src="./images/3.jpg"><p>작은 거리</p><p>The Little Street</p><p>Johannes Vermeer</p><p>1657–1658</p></div>
+            </li>
+            <li>
+                <div class="item"><img src="./images/4.jpg"><p>빈도 알토비티의 초상</p><p>Portrait of Bindo Altoviti</p><p>Raphael</p><p>1515</p></div>
+            <div class="item"><img src="./images/5.jpg"><p>나르시스의 변형</p><p>The Metamorphosis of Narcissus</p><p>Salvador Dalí</p><p>1937</p></div>
+            <div class="item"><img src="./images/6.jpg"><p>베노아의 성모</p><p>The Benois Madonna</p><p>Leonardo da Vinci</p><p>1478–1480</p></div>
+            </li>
+            <li>
+                <div class="item"><img src="./images/7.jpg"><p>과일 바구니를 든 소년</p><p>Boy with a Basket of Fruit</p><p>Caravaggio</p><p>1593–1594</p></div>
+            <div class="item"><img src="./images/8.jpg"><p>들쥐</p><p>Young Hare</p><p>Albrecht Dürer</p><p>1502</p></div>
+            <div class="item"><img src="./images/9.jpg"><p>톨레도 풍경</p><p>View of Toledo</p><p>El Greco</p><p>1596–1600</p></div>
+            </li>
+        </div>
+    </div>
+    <label for="s1" class="nav left g1">이전</label>
+    <label for="s1" class="nav left g2">이전</label>
+    <label for="s2" class="nav left g3">이전</label>
+    <label for="s2" class="nav right g1">다음</label>
+    <label for="s3" class="nav right g2">다음</label>
+    <label for="s3" class="nav right g3">다음</label>
+</body>
+</html>
